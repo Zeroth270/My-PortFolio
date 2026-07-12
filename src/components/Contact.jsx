@@ -149,7 +149,7 @@ export default function Contact() {
                   </button>
 
                   {status === 'sent' && <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: '#2e7d32', marginTop: '0.75rem' }}>✓ Message delivered! I'll reply soon.</p>}
-                  {status === 'error' && <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--color-stamp)', marginTop: '0.75rem' }}>✕ Send failed. Email me directly at sahil.kesharwani@example.com</p>}
+                  {status === 'error' && <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--color-stamp)', marginTop: '0.75rem' }}>✕ Send failed. Email me directly at sahilkesharwani270@gmail.com</p>}
                 </form>
               </div>
 
@@ -158,15 +158,16 @@ export default function Contact() {
 
                 <div>
                   <div className="label-mono" style={{ color: 'var(--color-grey)', marginBottom: '0.4rem' }}>DIRECT CONTACT</div>
-                  <a href="mailto:sahil.kesharwani@example.com"
+                  <a href="mailto:sahilkesharwani270@gmail.com"
                     style={{ fontFamily: 'var(--font-body)', color: 'var(--color-ink)', fontSize: '0.9rem', wordBreak: 'break-all', textDecoration: 'none', transition: 'color 0.15s' }}
                     onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-stamp)' }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-ink)' }}
                   >
-                    sahil.kesharwani@example.com
+                    sahilkesharwani270@gmail.com
                   </a>
-                  <div style={{ fontFamily: 'var(--font-body)', color: 'var(--color-grey)', fontSize: '0.8rem', marginTop: '0.3rem' }}>
-                    📍 Indore, Madhya Pradesh, India
+                  <div style={{ fontFamily: 'var(--font-body)', color: 'var(--color-grey)', fontSize: '0.82rem', marginTop: '0.35rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                    <span>📞 +91-9529895744</span>
+                    <span>📍 Indore, Madhya Pradesh, India</span>
                   </div>
                 </div>
 

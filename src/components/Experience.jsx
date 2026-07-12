@@ -7,34 +7,6 @@ import { motion } from 'framer-motion'
 const TIMELINE = [
   {
     id: 1,
-    type: 'work',
-    title: 'SIH 2025 Finalist',
-    org: 'Smart India Hackathon',
-    orgJa: 'ハッカソン',
-    period: '2025',
-    location: 'National Level',
-    bullets: [
-      'Reached the national finals of SIH 2025 with SmartMedSutra — an AI-powered medication adherence and monitoring system.',
-      'Designed and built the full Spring Boot backend: REST APIs, medicine reminder workflows, Ngrok mobile integration.',
-      'Integrated Ayushman Bharat eligibility checker, nearby hospital finder, and generic medicine recommender.',
-    ],
-  },
-  {
-    id: 2,
-    type: 'work',
-    title: 'Backend Developer — Projects',
-    org: 'Self-initiated & Hackathons',
-    orgJa: '個人プロジェクト',
-    period: '2024 — Present',
-    location: 'Indore, India',
-    bullets: [
-      'Built SmartMedSutra, Dharma (temple crowd management), Food Saver, and MentorTrack AI from scratch.',
-      'Worked with Spring Boot 3.5, Java 21, JPA/Hibernate, MySQL, MongoDB, Docker, and Swagger.',
-      'Debugged complex JPA entity mappings, Hibernate ORM associations, CORS issues, and Ngrok mobile connectivity.',
-    ],
-  },
-  {
-    id: 3,
     type: 'education',
     title: 'B.Tech — Computer Science & Engineering',
     org: 'IIST Indore',
@@ -42,26 +14,83 @@ const TIMELINE = [
     period: 'Sept 2024 — Nov 2028',
     location: 'Indore, MP, India',
     bullets: [
-      'Sem 1 SGPA: 6.52  |  Sem 2 SGPA: 6.95  |  Current CGPA: 7.09',
-      'Core focus: Data Structures & Algorithms (Java), Backend Development, AI/ML fundamentals.',
-      'Actively building DSA logic — arrays, recursion, binary search, greedy, two-pointers, and backtracking.',
+      'B.Tech in CSE — deep-diving into **Data Structures & Algorithms (DSA)**, **Java**, and **Systems**.',
+      'Core focus: **OOPs**, **Database Management Systems (DBMS)**, and building enterprise backend logic.',
+      'Active developer in **college hackathons** and local tech chapters.',
+    ],
+  },
+  {
+    id: 2,
+    type: 'work',
+    title: 'Secretary — Coding Club',
+    org: 'IIST Indore',
+    orgJa: '学生クラブ',
+    period: '2025 — Present',
+    location: 'Indore, India',
+    bullets: [
+      'Appointed **Secretary** of the official **Coding Club** at Indore Institute of Science and Technology.',
+      'Organizing student workshops, **competitive coding events**, and collaborative hackathons.',
+      'Mentoring club members in core **Java programming**, **OOPs concepts**, and **data structures**.',
+    ],
+  },
+  {
+    id: 3,
+    type: 'work',
+    title: 'SIH 2025 Finalist',
+    org: 'Smart India Hackathon',
+    orgJa: 'ハッカソン',
+    period: '2025',
+    location: 'National Level',
+    bullets: [
+      'National finalist of **Smart India Hackathon (SIH) 2025** with **MediSutra** — an AI-powered medication adherence platform.',
+      'Designed and built the full **Spring Boot backend** with **JPA/Hibernate**, **MySQL**, and secure **JWT authentication** dashboards.',
+      'Integrated adaptive medication alerts, patient feeling logs, and **Ayushman Bharat API** checks.',
     ],
   },
   {
     id: 4,
     type: 'education',
-    title: 'NPTEL Certification — 93%',
+    title: 'NPTEL Certification — Programming in Java (93%)',
     org: 'NPTEL / IIT',
     orgJa: '資格',
     period: '2025',
     location: 'Online',
     bullets: [
-      'Scored 93% in NPTEL exam — top performer in the cohort.',
-      'Studying cloud computing & AWS: EC2, S3, RDS, Lambda, VPC, IAM, CloudFormation, Route 53.',
-      'Additional learning: Docker, Vercel deployments, and Spring AI for LLM integration.',
+      'Scored **93% (Elite + Gold)** in the official **NPTEL Programming in Java** certification exam.',
+      'Ranked as a **top performer** in advanced Java application programming.',
+      'Mastered concepts of **multithreading**, **collections framework**, and **networking**.',
+    ],
+  },
+  {
+    id: 5,
+    type: 'work',
+    title: 'Backend Developer — Projects',
+    org: 'Self-initiated & Hackathons',
+    orgJa: '個人プロジェクト',
+    period: '2024 — Present',
+    location: 'Indore, India',
+    bullets: [
+      'Developed **Food Saver** (**Spring Boot** location-based NGO connector with **JWT/OAuth2**) and **DHARMA PRO** (**FastAPI** backend integrations).',
+      'Developed **MediSutra** full-stack architecture implementing **Spring Security**, **Hibernate ORM**, and **REST APIs**.',
+      'Experienced in containerization with **Docker**, API documentation using **Swagger**, and team collaboration with **Git**.',
     ],
   },
 ]
+
+/** Helper function to parse **bold** text inside strings */
+function formatBullet(text) {
+  const parts = text.split(/(\*\*.*?\*\*)/g)
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} style={{ color: 'var(--color-ink)', fontWeight: 800 }}>
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return part
+  })
+}
 
 function TimelineEntry({ entry, index }) {
   const isWork = entry.type === 'work'
@@ -101,7 +130,9 @@ function TimelineEntry({ entry, index }) {
           {entry.bullets.map((bullet, bi) => (
             <li key={bi} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
               <span aria-hidden="true" style={{ color: 'var(--color-stamp)', fontWeight: 700, flexShrink: 0, marginTop: '1px' }}>◆</span>
-              <span style={{ fontFamily: 'var(--font-body)', color: 'var(--color-grey)', fontSize: '0.88rem', lineHeight: 1.65 }}>{bullet}</span>
+              <span style={{ fontFamily: 'var(--font-body)', color: 'var(--color-grey)', fontSize: '0.88rem', lineHeight: 1.65 }}>
+                {formatBullet(bullet)}
+              </span>
             </li>
           ))}
         </ul>
@@ -118,23 +149,23 @@ export default function Experience() {
           {/* Ink line */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '6px', top: 0, bottom: 0, width: '2px', background: 'var(--color-ink)', opacity: 0.85 }} />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {TIMELINE.map((entry, i) => (
-              <TimelineEntry key={entry.id} entry={entry} index={i} />
-            ))}
-          </div>
-
           {/* Origin marker */}
           <motion.div
-            style={{ position: 'relative', paddingLeft: '3.25rem', marginTop: '2rem' }}
+            style={{ position: 'relative', paddingLeft: '3.25rem', marginBottom: '2rem' }}
             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-            viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }}
+            viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }}
           >
             <div aria-hidden="true" style={{ position: 'absolute', left: '-2px', top: '0.2rem', width: '16px', height: '16px', background: 'var(--color-stamp)', border: '2px solid var(--color-stamp)', transform: 'rotate(45deg)' }} />
             <span className="label-mono" style={{ color: 'var(--color-grey)', fontSize: '0.65rem' }}>
               ORIGIN STORY — 始まり · INDORE, 2024
             </span>
           </motion.div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            {TIMELINE.map((entry, i) => (
+              <TimelineEntry key={entry.id} entry={entry} index={i} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

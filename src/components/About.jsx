@@ -7,14 +7,14 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import personalImg from '../assets/personal.jpeg'
 
-/** Real skills with honest levels */
+/** Real skills aligned with resume */
 const SKILLS = [
-  { name: 'Java',                      level: 88 },
-  { name: 'Spring Boot / JPA / REST',  level: 82 },
-  { name: 'JavaScript / React',        level: 76 },
-  { name: 'MySQL / MongoDB',           level: 75 },
-  { name: 'Node.js / Express.js',      level: 70 },
-  { name: 'Python / AI-ML basics',     level: 65 },
+  { name: 'Java & OOPs',               level: 88 },
+  { name: 'Spring Boot / Spring AI',   level: 85 },
+  { name: 'Data Structures & Algos',   level: 80 },
+  { name: 'MySQL / PostgreSQL / Mongo',level: 78 },
+  { name: 'JavaScript & React.js',     level: 76 },
+  { name: 'FastAPI / Python',          level: 70 },
 ]
 
 const QUICK_STATS = [
@@ -174,7 +174,7 @@ export default function About() {
           <div className="panel-border" style={{ borderTop: 'none', padding: '1rem 1.25rem' }}>
             <div className="label-mono" style={{ color: 'var(--color-grey)', fontSize: '0.62rem', marginBottom: '0.65rem' }}>ALSO WORKS WITH</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-              {['Docker','Git','AWS','Postman','Swagger','Hibernate','JPA','IntelliJ IDEA'].map(t => (
+              {['C++', 'Docker', 'Git & GitHub', 'Postman', 'DBeaver', 'VS Code', 'IntelliJ IDEA', 'JWT / OAuth2'].map(t => (
                 <span key={t} className="label-mono" style={{ border: '1px solid var(--color-ink)', color: 'var(--color-ink)', padding: '0.15rem 0.55rem', fontSize: '0.6rem' }}>{t}</span>
               ))}
             </div>

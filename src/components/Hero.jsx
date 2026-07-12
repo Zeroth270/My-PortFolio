@@ -17,6 +17,7 @@
  *  └──────────────────────┴───────────────────────────┘
  */
 import { motion } from 'framer-motion'
+import resumePdf from '../assets/Sahil_Resume_2.0 (270).pdf'
 
 /* ──────────────────────────────────────────────────────────
    BOKEH DATA — scattered glowing orbs (paper-white tones)
@@ -372,7 +373,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.85 }}
             >
               <a
-                href="/resume.pdf"
+                href={resumePdf}
                 target="_blank" rel="noopener noreferrer"
                 id="hero-resume-btn"
                 className="heading-display ink-shadow-sm"
