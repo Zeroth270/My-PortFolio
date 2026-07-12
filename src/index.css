@@ -1,111 +1,249 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* ============================================================
+   MANGA PORTFOLIO — Global Design System
+   Tailwind CSS v4: @import + @theme design tokens
+   ============================================================ */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@import "tailwindcss";
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS
+   All tokens exposed as CSS custom properties AND as Tailwind
+   utility classes (e.g. bg-paper, text-ink, font-japanese)
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* ── Color palette — printed manga, not neon anime ── */
+  --color-paper:      #f2ede1;  /* aged paper white  — page background      */
+  --color-ink:        #121116;  /* deep ink black    — text, borders, fills  */
+  --color-grey:       #33312d;  /* halftone grey     — secondary text, dots  */
+  --color-stamp:      #c8102e;  /* hanko red         — sparingly, like a seal */
+  --color-paper-dark: #e4ddd0;  /* darker paper      — card backgrounds      */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* ── Typography ── */
+  --font-display:  "Anton", sans-serif;               /* impact display headings   */
+  --font-japanese: "Shippori Mincho", serif;          /* Japanese script accents   */
+  --font-body:     "Zen Kaku Gothic New", sans-serif; /* body copy                 */
+  --font-mono:     "JetBrains Mono", monospace;       /* labels, tags, code        */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL RESET & BASE
+   ───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
   margin: 0;
+  font-family: var(--font-body);
+  /* ── Manga book background — ink-black like holding a manga volume ── */
+  background-color: #0a0a0a;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
+  /* Manga page — centered on black background, max manga-volume width */
+  max-width: 1100px;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
+  background: var(--color-paper);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  /* Thick black frame — like a manga book spine/binding */
+  box-shadow:
+    0 0 0 5px var(--color-ink),
+    -5px 0 0 5px var(--color-ink),
+    5px 0 0 5px var(--color-ink),
+    0 0 80px rgba(0, 0, 0, 0.9);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* ─────────────────────────────────────────────────────────────
+   MANGA AESTHETIC UTILITIES
+   Custom classes used alongside Tailwind utilities
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Ink Shadow — hard offset, NO blur (pure manga panel) ── */
+.ink-shadow {
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.ink-shadow-sm {
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+.ink-shadow-lg {
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.ink-shadow-stamp {
+  box-shadow: 3px 3px 0 var(--color-stamp);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* ── Panel Border — thick manga frame ── */
+.panel-border {
+  border: 3px solid var(--color-ink);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+.panel-border-thin {
+  border: 2px solid var(--color-ink);
 }
-p {
-  margin: 0;
+.panel-border-stamp {
+  border: 2px solid var(--color-stamp);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* ── Halftone — radial-gradient dot fields ── */
+/* Mimics the screentone / halftone dots in printed manga */
+.halftone-bg {
+  background-image: radial-gradient(circle, var(--color-grey) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.halftone-bg-sm {
+  background-image: radial-gradient(circle, var(--color-grey) 0.75px, transparent 0.75px);
+  background-size: 6px 6px;
+}
+.halftone-fill {
+  /* Used inside skill bars — ink dots on paper */
+  background-image: radial-gradient(circle, var(--color-ink) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+/* ── Speed Lines — manga action burst ── */
+/* Used as background inside Hero, positioned absolutely */
+.speed-lines-burst {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    var(--color-ink) 0deg 0.7deg,
+    transparent 0.7deg 5deg
+  );
+}
+
+/* ── Slice-Reveal — project card hover effect ── */
+/* A black panel wipes in from the left on hover */
+.slice-reveal-card {
+  position: relative;
+  overflow: hidden;
+}
+.slice-reveal-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: translateX(-101%);
+  transition: transform 0.38s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  color: var(--color-paper);
+}
+.slice-reveal-card:hover .slice-reveal-overlay,
+.slice-reveal-card:focus-within .slice-reveal-overlay {
+  transform: translateX(0);
+}
+
+/* ── Hanko Stamp Badge ── */
+/* Rotated red-bordered circle with Japanese text */
+.hanko {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-stamp);
+  color: var(--color-stamp);
+  font-family: var(--font-japanese);
+  font-weight: 800;
+  border-radius: 50%;
+  transform: rotate(-15deg);
+  user-select: none;
+  opacity: 0.88;
+  text-align: center;
+  line-height: 1.3;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ── Skill Bar ── */
+.skill-bar-track {
+  height: 14px;
+  background: var(--color-paper-dark);
+  border: 2px solid var(--color-ink);
+  position: relative;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background-image: radial-gradient(circle, var(--color-ink) 1px, transparent 1px);
+  background-size: 5px 5px;
+  /* Dots create a halftone "fill" look */
+}
+
+/* ── Japanese Vertical Text ── */
+.vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-japanese);
+  letter-spacing: 0.15em;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TYPOGRAPHY HELPERS
+   Reusable classes combining font + weight + case settings
+   ───────────────────────────────────────────────────────────── */
+
+/* Anton impact headings — always uppercase */
+.heading-display {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* JetBrains Mono labels — uppercase + wide tracking */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FORM ELEMENTS
+   ───────────────────────────────────────────────────────────── */
+input, textarea {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-grey);
+}
+input:focus, textarea:focus {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BOKEH ANIMATION
+   Soft floating bokeh circles used in Hero top panel
+   ───────────────────────────────────────────────────────────── */
+@keyframes bokeh-pulse {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  33%       { transform: scale(1.1)  translate(2px, -4px); }
+  66%       { transform: scale(0.93) translate(-2px, 3px); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLBAR
+   ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: var(--color-ink); }
+
+/* ─────────────────────────────────────────────────────────────
+   FOCUS (ACCESSIBILITY)
+   ───────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 3px;
 }
