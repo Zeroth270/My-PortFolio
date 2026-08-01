@@ -20,7 +20,6 @@ const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'
 const SOCIAL = [
   { icon: FiGithub,   label: 'GitHub',      href: 'https://github.com/Zeroth270'                   },
   { icon: FiLinkedin, label: 'LinkedIn',     href: 'https://www.linkedin.com/in/sahil-kesharwani-388b391b4'              },
-  { icon: FiTwitter,  label: 'Twitter / X',  href: 'https://twitter.com/sahilkesharwani'                  },
   { icon: FiCode,     label: 'LeetCode',     href: 'https://leetcode.com/u/Sahil270/'                 },
   { icon: FiMail,     label: 'Email',        href: 'mailto:sahilkesharwani270@gmail.com'                  },
 ]

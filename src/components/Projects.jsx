@@ -7,10 +7,22 @@ import { motion } from 'framer-motion'
 import { FiGithub, FiExternalLink } from 'react-icons/fi'
 
 const PROJECTS = [
+
   {
     id: 1,
     featured: true,
-    label: '01 — FEATURED · SIH 2025',
+    label: '01 — CROWD MANAGEMENT',
+    title: 'DHARMA PRO',
+    titleJa: 'ダルマプロ',
+    desc: 'Temple & Pilgrimage Crowd Management System. Developed responsive React interfaces for live crowd flow, queue visualizations, and admin dashboards with FastAPI backend APIs.',
+    tech: ['Python', 'FastAPI', 'Uvicorn', 'Twilio API', 'ngrok', 'React.js', 'JavaScript'],
+    github: 'https://github.com/Zeroth270/My-PortFolio',
+    live: null,
+  },
+  {
+    id: 2,
+    featured: false,
+    label: '02 — FEATURED · SIH 2025',
     title: 'MediSutra',
     titleJa: 'メディスートラ',
     desc: 'An AI-Powered Medication Adherence & Monitoring System. Features real-time tracking, medication scheduling, and role-based dashboards with secure JWT auth. Integrated adaptive medicine reminders, symptom logs, caregiver notifications, and Ayushman Bharat benefits.',
@@ -19,24 +31,13 @@ const PROJECTS = [
     live: null,
   },
   {
-    id: 2,
+    id: 3,
     featured: false,
-    label: '02 — PLATFORM',
+    label: '03 — PLATFORM',
     title: 'Food Saver',
     titleJa: 'フードセーバー',
     desc: 'Location-based food redistribution platform connecting surplus food providers with nearby NGOs and individuals. Secure JWT & OAuth2 authentication with role-based access controls.',
     tech: ['Spring Boot', 'React.js', 'MySQL', 'JPA (Hibernate)', 'Spring Security', 'JWT', 'OAuth2'],
-    github: 'https://github.com/Zeroth270/My-PortFolio',
-    live: null,
-  },
-  {
-    id: 3,
-    featured: false,
-    label: '03 — CROWD MANAGEMENT',
-    title: 'DHARMA PRO',
-    titleJa: 'ダルマプロ',
-    desc: 'Temple & Pilgrimage Crowd Management System. Developed responsive React interfaces for live crowd flow, queue visualizations, and admin dashboards with FastAPI backend APIs.',
-    tech: ['Python', 'FastAPI', 'Uvicorn', 'Twilio API', 'ngrok', 'React.js', 'JavaScript'],
     github: 'https://github.com/Zeroth270/My-PortFolio',
     live: null,
   },
@@ -69,32 +70,71 @@ function ProjectCard({ project, index }) {
 
       {/* Slice-reveal overlay */}
       <div className="slice-reveal-overlay">
-        <span className="label-mono" style={{ color: 'var(--color-grey)', fontSize: '0.62rem', marginBottom: '0.5rem', display: 'block', opacity: 0.7 }}>{project.label}</span>
-        <h3 className="heading-display" style={{ color: 'var(--color-paper)', fontSize: project.featured ? '1.8rem' : '1.3rem', marginBottom: '0.5rem' }}>{project.title}</h3>
-        <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-grey)', fontSize: '0.85rem', lineHeight: 1.65, marginBottom: '1rem' }}>{project.desc}</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.1rem' }}>
+        {/* Accent line + label */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+          <span style={{ width: '22px', height: '2px', background: 'var(--color-stamp)', display: 'inline-block', borderRadius: '1px', flexShrink: 0 }} />
+          <span className="label-mono" style={{ color: 'var(--color-stamp)', fontSize: '0.55rem', letterSpacing: '0.16em', textTransform: 'uppercase' }}>{project.label}</span>
+        </div>
+
+        {/* Title with subtle gradient */}
+        <h3 className="heading-display" style={{
+          fontSize: project.featured ? '1.8rem' : '1.3rem',
+          marginBottom: '0.35rem',
+          background: 'linear-gradient(135deg, #f2ede1 30%, #c8a87c)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
+          lineHeight: 1.15,
+        }}>{project.title}</h3>
+
+        {/* Description — clamped for non-featured cards */}
+        <p style={{
+          fontFamily: 'var(--font-body)',
+          color: 'rgba(242, 237, 225, 0.72)',
+          fontSize: project.featured ? '0.8rem' : '0.75rem',
+          lineHeight: 1.65,
+          marginBottom: '0.65rem',
+          maxWidth: '48ch',
+          ...(project.featured ? {} : {
+            display: '-webkit-box',
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }),
+        }}>{project.desc}</p>
+
+        {/* Tech tags */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '0.7rem' }}>
           {project.tech.map((t) => (
-            <span key={t} className="label-mono" style={{ border: '1px solid var(--color-grey)', color: 'var(--color-paper)', padding: '0.15rem 0.55rem', fontSize: '0.62rem' }}>{t}</span>
+            <span key={t} className="label-mono" style={{
+              border: '1px solid rgba(242, 237, 225, 0.18)',
+              background: 'rgba(242, 237, 225, 0.06)',
+              color: 'rgba(242, 237, 225, 0.8)',
+              padding: '0.14rem 0.5rem',
+              fontSize: '0.55rem',
+              borderRadius: '2px',
+              letterSpacing: '0.05em',
+            }}>{t}</span>
           ))}
         </div>
+
+        {/* Links */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
           <a href={project.github} target="_blank" rel="noopener noreferrer"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-paper)', textDecoration: 'none', transition: 'opacity 0.15s' }}
-            onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.7' }}
-            onMouseLeave={(e) => { e.currentTarget.style.opacity = '1' }}
+            className="project-overlay-link"
             aria-label={`${project.title} on GitHub`}
           >
-            <FiGithub size={16} />
-            <span className="label-mono" style={{ fontSize: '0.65rem', color: 'var(--color-paper)' }}>GITHUB</span>
+            <FiGithub size={14} />
+            <span className="label-mono" style={{ fontSize: '0.6rem' }}>GITHUB</span>
+            <span style={{ fontSize: '0.65rem', transition: 'transform 0.2s' }}>→</span>
           </a>
           {project.live && (
             <a href={project.live} target="_blank" rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-paper)', textDecoration: 'none', transition: 'opacity 0.15s' }}
-              onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.7' }}
-              onMouseLeave={(e) => { e.currentTarget.style.opacity = '1' }}
+              className="project-overlay-link"
             >
-              <FiExternalLink size={16} />
-              <span className="label-mono" style={{ fontSize: '0.65rem', color: 'var(--color-paper)' }}>LIVE DEMO</span>
+              <FiExternalLink size={14} />
+              <span className="label-mono" style={{ fontSize: '0.6rem' }}>LIVE DEMO</span>
+              <span style={{ fontSize: '0.65rem', transition: 'transform 0.2s' }}>→</span>
             </a>
           )}
         </div>
@@ -119,7 +159,7 @@ export default function Projects() {
           viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.35 }}
         >
           <a
-            href="https://github.com/sahilkesharwani"
+            href="https://github.com/Zeroth270"
             target="_blank" rel="noopener noreferrer"
             id="projects-view-all-btn"
             className="heading-display ink-shadow-sm"
@@ -145,6 +185,6 @@ export default function Projects() {
           .projects-grid article { grid-column: span 1 !important; }
         }
       `}</style>
-    </section>
+    </section>  
   )
 }

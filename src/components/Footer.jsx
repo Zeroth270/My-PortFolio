@@ -2,12 +2,11 @@
  * Footer.jsx
  * Sahil Kesharwani — manga volume colophon footer.
  */
-import { FiGithub, FiLinkedin, FiTwitter, FiCode } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiCode } from 'react-icons/fi'
 
 const SOCIAL = [
   { icon: FiGithub,   href: 'https://github.com/Zeroth270',                            label: 'GitHub'   },
   { icon: FiLinkedin, href: 'https://www.linkedin.com/in/sahil-kesharwani-388b391b4',   label: 'LinkedIn' },
-  { icon: FiTwitter,  href: 'https://twitter.com/sahilkesharwani',                      label: 'Twitter'  },
   { icon: FiCode,     href: 'https://leetcode.com/u/Sahil270/',                         label: 'LeetCode' },
 ]
 
