@@ -9,25 +9,25 @@ import personalImg from '../assets/personal.jpeg'
 
 /** Real skills aligned with resume */
 const SKILLS = [
-  { name: 'Java & OOPs',               level: 88 },
-  { name: 'Spring Boot / Spring AI',   level: 85 },
-  { name: 'Data Structures & Algos',   level: 80 },
-  { name: 'MySQL / PostgreSQL / Mongo',level: 78 },
-  { name: 'JavaScript & React.js',     level: 76 },
-  { name: 'FastAPI / Python',          level: 70 },
+  { name: 'Java & OOPs', level: 88 },
+  { name: 'Spring Boot / Spring AI', level: 85 },
+  { name: 'Data Structures & Algos', level: 80 },
+  { name: 'MySQL / PostgreSQL / Mongo', level: 78 },
+  { name: 'JavaScript & React.js', level: 76 },
+  { name: 'FastAPI / Python', level: 70 },
 ]
 
 const QUICK_STATS = [
-  { value: '2nd',  label: 'Year CSE'      },
-  { value: '3+',   label: 'Projects'      },
-  { value: 'SIH',  label: '2025 Finalist' },
+  { value: '3rd', label: 'Year CSE' },
+  { value: '3+', label: 'Projects' },
+  { value: 'SIH', label: '2025 Finalist' },
 ]
 
 const PROFILE_INFO = [
-  { key: 'LOCATION',  val: 'Indore, MP, India'      },
-  { key: 'AVAILABLE', val: 'Open to Internships ✓'  },
-  { key: 'SPECIALTY', val: 'Backend Dev / AI'        },
-  { key: 'LANGUAGE',  val: 'EN · हिंदी(Hindi) · मराठी(Marathi)'              },
+  { key: 'LOCATION', val: 'Indore, MP, India' },
+  { key: 'AVAILABLE', val: 'Open to Internships ✓' },
+  { key: 'SPECIALTY', val: 'Backend Dev / AI' },
+  { key: 'LANGUAGE', val: 'EN · हिंदी(Hindi) · मराठी(Marathi)' },
 ]
 
 const sectionStyle = {
@@ -65,7 +65,7 @@ export default function About() {
               whileHover={{ scale: 1.025 }}
               transition={{ duration: 0.2 }}
             >
-               <img
+              <img
                 src={personalImg}
                 alt="Sahil Kesharwani"
                 style={{
@@ -80,19 +80,19 @@ export default function About() {
               <div className="halftone-bg" style={{ position: 'absolute', inset: 0, opacity: 0.22, pointerEvents: 'none' }} aria-hidden="true" />
 
               {/* Corner crop marks */}
-              {[{t:'6px',l:'6px',b1:'borderTop',b2:'borderLeft'},{t:'6px',r:'6px',b1:'borderTop',b2:'borderRight'},{b:'6px',l:'6px',b1:'borderBottom',b2:'borderLeft'},{b:'6px',r:'6px',b1:'borderBottom',b2:'borderRight'}].map((c, i) => (
-                <div key={i} aria-hidden="true" style={{ position:'absolute', top:c.t, bottom:c.b, left:c.l, right:c.r, width:'14px', height:'14px', [c.b1]:'2px solid var(--color-ink)', [c.b2]:'2px solid var(--color-ink)' }} />
+              {[{ t: '6px', l: '6px', b1: 'borderTop', b2: 'borderLeft' }, { t: '6px', r: '6px', b1: 'borderTop', b2: 'borderRight' }, { b: '6px', l: '6px', b1: 'borderBottom', b2: 'borderLeft' }, { b: '6px', r: '6px', b1: 'borderBottom', b2: 'borderRight' }].map((c, i) => (
+                <div key={i} aria-hidden="true" style={{ position: 'absolute', top: c.t, bottom: c.b, left: c.l, right: c.r, width: '14px', height: '14px', [c.b1]: '2px solid var(--color-ink)', [c.b2]: '2px solid var(--color-ink)' }} />
               ))}
 
               {/* Caption bar */}
-              <div style={{ position:'absolute', bottom:0, left:0, right:0, background:'var(--color-ink)', padding:'0.4rem 0.75rem', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-                <span className="label-mono" style={{ color:'var(--color-paper)', fontSize:'0.6rem' }}>CHARACTER FILE</span>
-                <span style={{ fontFamily:'var(--font-japanese)', color:'var(--color-paper)', fontSize:'0.65rem', opacity:0.5 }}>キャラクターファイル</span>
+              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'var(--color-ink)', padding: '0.4rem 0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span className="label-mono" style={{ color: 'var(--color-paper)', fontSize: '0.6rem' }}>CHARACTER FILE</span>
+                <span style={{ fontFamily: 'var(--font-japanese)', color: 'var(--color-paper)', fontSize: '0.65rem', opacity: 0.5 }}>キャラクターファイル</span>
               </div>
             </motion.div>
 
             {/* Hanko stamp */}
-            <div className="hanko" style={{ position:'absolute', bottom:'-14px', right:'-14px', width:'68px', height:'68px', fontSize:'0.55rem', fontFamily:'var(--font-japanese)', flexDirection:'column', display:'flex', gap:'2px' }} aria-hidden="true">
+            <div className="hanko" style={{ position: 'absolute', bottom: '-14px', right: '-14px', width: '68px', height: '68px', fontSize: '0.55rem', fontFamily: 'var(--font-japanese)', flexDirection: 'column', display: 'flex', gap: '2px' }} aria-hidden="true">
               <span>認証</span>
               <span>済み</span>
             </div>
@@ -107,7 +107,7 @@ export default function About() {
 
             <div style={{ borderLeft: '4px solid var(--color-stamp)', paddingLeft: '1rem', fontFamily: 'var(--font-body)', color: 'var(--color-grey)', lineHeight: 1.75, fontSize: '0.9rem' }}>
               <p>
-                Hey! I'm a 2nd-year B.Tech CSE student at IIST Indore with a passion for building
+                Hey! I'm a 3rd-year B.Tech CSE student at IIST Indore with a passion for building
                 scalable backend systems. I love Java, Spring Boot, and crafting AI-powered applications.
               </p>
               <p style={{ marginTop: '0.75rem' }}>

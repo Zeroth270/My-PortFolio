@@ -8,27 +8,27 @@ import { FiGithub, FiExternalLink } from 'react-icons/fi'
 
 const PROJECTS = [
 
-  {
+  { 
     id: 1,
     featured: true,
-    label: '01 — CROWD MANAGEMENT',
+    label: '01 — CROWD MANAGEMENT · SIH 2025',
     title: 'DHARMA PRO',
     titleJa: 'ダルマプロ',
     desc: 'Temple & Pilgrimage Crowd Management System. Developed responsive React interfaces for live crowd flow, queue visualizations, and admin dashboards with FastAPI backend APIs.',
     tech: ['Python', 'FastAPI', 'Uvicorn', 'Twilio API', 'ngrok', 'React.js', 'JavaScript'],
     github: 'https://github.com/Zeroth270/My-PortFolio',
-    live: null,
+    live: 'https://dharmaai.vercel.app/',
   },
   {
     id: 2,
     featured: false,
-    label: '02 — FEATURED · SIH 2025',
+    label: '02 — FEATURED',
     title: 'MediSutra',
     titleJa: 'メディスートラ',
     desc: 'An AI-Powered Medication Adherence & Monitoring System. Features real-time tracking, medication scheduling, and role-based dashboards with secure JWT auth. Integrated adaptive medicine reminders, symptom logs, caregiver notifications, and Ayushman Bharat benefits.',
     tech: ['Spring Boot', 'React.js', 'MySQL', 'JPA (Hibernate)', 'Spring Security', 'JWT', 'REST APIs', 'AI Integration'],
     github: 'https://github.com/Zeroth270/My-PortFolio',
-    live: null,
+    live: 'https://medsutra.vercel.app/',
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ const PROJECTS = [
     desc: 'Location-based food redistribution platform connecting surplus food providers with nearby NGOs and individuals. Secure JWT & OAuth2 authentication with role-based access controls.',
     tech: ['Spring Boot', 'React.js', 'MySQL', 'JPA (Hibernate)', 'Spring Security', 'JWT', 'OAuth2'],
     github: 'https://github.com/Zeroth270/My-PortFolio',
-    live: null,
+    live: 'https://foodsaver-pi.vercel.app/',
   },
 ]
 
@@ -56,7 +56,36 @@ function ProjectCard({ project, index }) {
       {/* Base layer */}
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
-          <span className="label-mono" style={{ color: 'var(--color-grey)', fontSize: '0.65rem' }}>{project.label}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <span className="label-mono" style={{ color: 'var(--color-grey)', fontSize: '0.65rem' }}>{project.label}</span>
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="label-mono"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.3rem',
+                  fontSize: '0.58rem',
+                  color: 'var(--color-stamp)',
+                  textDecoration: 'none',
+                  border: '1px solid var(--color-stamp)',
+                  padding: '0.1rem 0.45rem',
+                  borderRadius: '2px',
+                  lineHeight: 1.2,
+                  background: 'rgba(200, 16, 46, 0.05)',
+                  fontWeight: 700,
+                  letterSpacing: '0.06em',
+                }}
+              >
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} />
+                LIVE ↗
+              </a>
+            )}
+          </div>
           <span style={{ fontFamily: 'var(--font-japanese)', color: 'var(--color-grey)', fontSize: '0.7rem', opacity: 0.5 }}>{project.titleJa}</span>
         </div>
         <h3 className="heading-display" style={{ fontSize: project.featured ? '1.8rem' : '1.3rem', marginBottom: '0.6rem' }}>{project.title}</h3>
@@ -131,10 +160,18 @@ function ProjectCard({ project, index }) {
           {project.live && (
             <a href={project.live} target="_blank" rel="noopener noreferrer"
               className="project-overlay-link"
+              aria-label={`${project.title} live demo`}
+              style={{
+                color: 'var(--color-paper)',
+                background: 'rgba(200, 16, 46, 0.25)',
+                border: '1px solid var(--color-stamp)',
+                padding: '0.2rem 0.6rem',
+                borderRadius: '2px',
+              }}
             >
               <FiExternalLink size={14} />
-              <span className="label-mono" style={{ fontSize: '0.6rem' }}>LIVE DEMO</span>
-              <span style={{ fontSize: '0.65rem', transition: 'transform 0.2s' }}>→</span>
+              <span className="label-mono" style={{ fontSize: '0.62rem', fontWeight: 700 }}>LIVE DEMO</span>
+              <span style={{ fontSize: '0.65rem', transition: 'transform 0.2s' }}>↗</span>
             </a>
           )}
         </div>
